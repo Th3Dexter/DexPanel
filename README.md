@@ -3,6 +3,12 @@
 **Version 0.1** · Windows 10/11 (x64) · iPhone · [Download](../../releases/latest) ·
 [What's new](CHANGELOG.md)
 
+> **Made with AI.** DexPanel was written almost entirely by an AI model (Claude, by Anthropic),
+> directed, tested and used daily by its author on his own PC and iPhone. The code has automated
+> tests and was tried on real hardware, but it has not had an independent human code review.
+> It installs a Windows service that runs as LocalSystem, so read
+> [docs/SECURITY.md](docs/SECURITY.md) and decide for yourself. Bug reports are welcome.
+
 A private PC hardware monitor that turns an old iPhone into a dedicated secondary display.
 A lightweight Windows service reads the sensors and streams them over your local Wi-Fi to a
 dashboard that it serves itself, over HTTPS. No cloud, no accounts, no data leaves your network
@@ -130,6 +136,14 @@ cd agent;     dotnet test --solution DexPanel.slnx     # 267 tests
 cd dashboard; npm test                                 # 119 tests
 node scripts\smoke-test.mjs …                         # 17 end-to-end checks, see docs/INSTALL.md
 ```
+
+## Releasing
+
+Update the version in `agent/Directory.Build.props` and `dashboard/package.json`, add a section
+to [CHANGELOG.md](CHANGELOG.md), then push a tag (`git tag v0.1.0 && git push --tags`). The
+**Release** workflow builds the x64 and ARM64 installers and zips and publishes them with the changelog
+section as release notes. Locally, `.\scripts\package.ps1` builds the same into `dist\` (the
+installer needs Inno Setup 6: `winget install JRSoftware.InnoSetup`).
 
 ## License
 
