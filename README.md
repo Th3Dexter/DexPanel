@@ -131,14 +131,6 @@ cd dashboard; npm test                                 # 119 tests
 node scripts\smoke-test.mjs …                         # 17 end-to-end checks, see docs/INSTALL.md
 ```
 
-## Releasing
-
-Update the version in `agent/Directory.Build.props` and `dashboard/package.json`, add a section
-to [CHANGELOG.md](CHANGELOG.md), then push a tag (`git tag v0.1.0 && git push --tags`). The
-**Release** workflow builds the x64 and ARM64 installers and zips and publishes them with the changelog
-section as release notes. Locally, `.\scripts\package.ps1` builds the same into `dist\` (the
-installer needs Inno Setup 6: `winget install JRSoftware.InnoSetup`).
-
 ## License
 
 [MIT](LICENSE). DexPanel uses open-source components listed in
