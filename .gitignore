@@ -1,0 +1,29 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Node / Vite
+node_modules/
+dashboard/dist/
+
+# Build output
+publish/
+
+# Local config with pairing token (never commit)
+agent.json
+*.pfx
+
+# Test output
+TestResults/
+/dist/
+
+# Editors, OS, local tools
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+Claude outputs/

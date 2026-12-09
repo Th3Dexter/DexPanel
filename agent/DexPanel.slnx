@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DexPanel.Contracts/DexPanel.Contracts.csproj" />
+    <Project Path="src/DexPanel.Monitoring/DexPanel.Monitoring.csproj" />
+    <Project Path="src/DexPanel.Agent/DexPanel.Agent.csproj" />
+    <Project Path="src/DexPanel.Companion/DexPanel.Companion.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DexPanel.Monitoring.Tests/DexPanel.Monitoring.Tests.csproj" />
+    <Project Path="tests/DexPanel.Agent.Tests/DexPanel.Agent.Tests.csproj" />
+  </Folder>
+</Solution>

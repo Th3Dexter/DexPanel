@@ -1,0 +1,51 @@
+name: Release
+
+# Push a tag like v0.1.0 to build the packages and publish them as a GitHub release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: agent/global.json
+
+      - name: Inno Setup (for the .exe installer)
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+
+      - name: Package (x64 and ARM64; tests run as part of the build)
+        shell: pwsh
+        run: |
+          .\scripts\package.ps1 -Runtime win-x64
+          .\scripts\package.ps1 -Runtime win-arm64
+
+      - name: Release notes for this version
+        shell: pwsh
+        run: |
+          $v = '${{ github.ref_name }}'.TrimStart('v')
+          $log = Get-Content CHANGELOG.md -Raw
+          $m = [regex]::Match($log, "(?ms)^## $([regex]::Escape($v))\b.*?(?=^## |\z)")
+          ($(if ($m.Success) { $m.Value } else { "DexPanel $v" })) | Set-Content release-notes.md
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.exe
+            dist/*.zip
+          body_path: release-notes.md

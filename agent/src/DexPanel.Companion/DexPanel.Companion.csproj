@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    DexPanel Companion: runs in the signed-in user's session (the agent service runs as SYSTEM and
+    cannot see the user's media or audio). Reads now-playing from the Windows media session (SMTC)
+    and per-application volumes and levels (Core Audio), and executes the phone's media/volume
+    commands. Talks only to the local agent over a named pipe; opens no network port.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(TargetFramework)-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>DexPanel.Companion</RootNamespace>
+    <AssemblyName>DexPanel.Companion</AssemblyName>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="app.ico" LogicalName="DexPanel.Companion.app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio.Wasapi" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="Ical.Net" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DexPanel.Contracts\DexPanel.Contracts.csproj" />
+  </ItemGroup>
+</Project>

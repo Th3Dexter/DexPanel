@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- Test method names describe behaviour; xUnit discourages ConfigureAwait in tests. -->
+    <NoWarn>$(NoWarn);CA1707;CA2007;CA1515</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Ical.Net" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DexPanel.Agent\DexPanel.Agent.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <!-- Pure, OS-independent parts of the (Windows-only) companion, tested here. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\DexPanel.Companion\KeyChord.cs" Link="Companion\KeyChord.cs" />
+    <Compile Include="..\..\src\DexPanel.Companion\DeckFile.cs" Link="Companion\DeckFile.cs" />
+    <Compile Include="..\..\src\DexPanel.Companion\DeviceKinds.cs" Link="Companion\DeviceKinds.cs" />
+    <Compile Include="..\..\src\DexPanel.Companion\AppleProximity.cs" Link="Companion\AppleProximity.cs" />
+    <Compile Include="..\..\src\DexPanel.Companion\Toasts.cs" Link="Companion\Toasts.cs" />
+    <Compile Include="..\..\src\DexPanel.Companion\IcsCalendar.cs" Link="Companion\IcsCalendar.cs" />
+    <Compile Include="..\..\src\DexPanel.Companion\ProcessRules.cs" Link="Companion\ProcessRules.cs" />
+  </ItemGroup>
+</Project>

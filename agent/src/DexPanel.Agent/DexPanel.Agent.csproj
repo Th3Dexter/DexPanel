@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>DexPanel.Agent</RootNamespace>
+    <AssemblyName>DexPanel.Agent</AssemblyName>
+    <OutputType>Exe</OutputType>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>true</TieredPGO>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" />
+    <!-- FPS of the game in front: counts its Present calls from Windows' own ETW events (as PresentMon does). -->
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DexPanel.Agent.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DexPanel.Contracts\DexPanel.Contracts.csproj" />
+    <ProjectReference Include="..\DexPanel.Monitoring\DexPanel.Monitoring.csproj" />
+  </ItemGroup>
+
+  <!--
+    Serve the built dashboard (dashboard/dist) from wwwroot next to the executable.
+    Copied by an explicit target on every build/publish (old files removed first), so a fresh
+    `npm run build` is always picked up — incremental builds never serve a stale dashboard.
+  -->
+  <PropertyGroup>
+    <DashboardDist>$(MSBuildThisFileDirectory)..\..\..\dashboard\dist\</DashboardDist>
+  </PropertyGroup>
+
+  <Target Name="CopyDashboardToOutput" AfterTargets="Build" Condition="Exists('$(DashboardDist)index.html')">
+    <ItemGroup>
+      <_DashboardFile Include="$(DashboardDist)**\*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(OutDir)wwwroot" />
+    <Copy SourceFiles="@(_DashboardFile)" DestinationFiles="@(_DashboardFile->'$(OutDir)wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+  <Target Name="CopyDashboardToPublish" AfterTargets="Publish" Condition="Exists('$(DashboardDist)index.html')">
+    <ItemGroup>
+      <_DashboardPublishFile Include="$(DashboardDist)**\*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(PublishDir)wwwroot" />
+    <Copy SourceFiles="@(_DashboardPublishFile)" DestinationFiles="@(_DashboardPublishFile->'$(PublishDir)wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+  <Target Name="WarnMissingDashboard" AfterTargets="Build" Condition="!Exists('$(DashboardDist)index.html')">
+    <Message Importance="high" Text="DexPanel: dashboard/dist not found. Run 'npm run build' in the dashboard folder first." />
+  </Target>
+</Project>

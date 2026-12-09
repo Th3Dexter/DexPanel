@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: agent/global.json
+
+      - name: Dashboard — install, test, build
+        working-directory: dashboard
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Agent — build and test
+        working-directory: agent
+        run: dotnet test --solution DexPanel.slnx -c Release
