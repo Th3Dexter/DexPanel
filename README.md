@@ -1,6 +1,6 @@
 # DexPanel
 
-**Version 0.1** · Windows 10/11 (x64) · IOS/Android · [Download](../../releases/latest) ·
+**Version 0.1.1** · Windows 10/11 (x64) · IOS/Android · [Download](../../releases/latest) ·
 [What's new](CHANGELOG.md)
 
 > **Made with AI.** DexPanel was written almost entirely by an AI model (Claude, by Anthropic),
