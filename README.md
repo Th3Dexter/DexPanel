@@ -1,22 +1,22 @@
 # DexPanel
 
-**Version 0.1** · Windows 10/11 (x64) · iPhone · [Download](../../releases/latest) ·
+**Version 0.1** · Windows 10/11 (x64) · IOS/Android · [Download](../../releases/latest) ·
 [What's new](CHANGELOG.md)
 
 > **Made with AI.** DexPanel was written almost entirely by an AI model (Claude, by Anthropic),
-> directed, tested and used daily by its author on his own PC and iPhone. The code has automated
+> directed, tested and used daily by its author on his own PC and Phone. The code has automated
 > tests and was tried on real hardware, but it has not had an independent human code review.
 > It installs a Windows service that runs as LocalSystem, so read
 > [docs/SECURITY.md](docs/SECURITY.md) and decide for yourself. Bug reports are welcome.
 
-A private PC hardware monitor that turns an old iPhone into a dedicated secondary display.
+A private PC hardware monitor that turns an old Phone into a dedicated secondary display.
 A lightweight Windows service reads the sensors and streams them over your local Wi-Fi to a
 dashboard that it serves itself, over HTTPS. No cloud, no accounts, no data leaves your network
 (the only outside traffic is a once-a-second ping for the latency reading, see `pingTarget`).
 
 ```
 agent/       Windows agent: C# / .NET 11 / ASP.NET Core / LibreHardwareMonitor
-dashboard/   iPhone dashboard: React / TypeScript / Vite / Tailwind / Recharts (PWA)
+dashboard/   Phone dashboard: React / TypeScript / Vite / Tailwind / Recharts (PWA)
 schema/      Wire protocol (telemetry.v1.md)
 scripts/     install / uninstall / build / package / firewall / smoke test
 installer/   .exe installer (Inno Setup), wraps scripts/install.ps1
@@ -37,10 +37,10 @@ docs/        INSTALL · IOS-CERTIFICATE · IOS-DISPLAY-SETTINGS · CONFIG · SEC
    .\scripts\install.ps1
    ```
    (Building from source instead: [docs/INSTALL.md](docs/INSTALL.md).)
-3. On the iPhone, open the printed **setup link** and trust the certificate
+3. On the Phone, open the printed **setup link** and trust the certificate
    ([docs/IOS-CERTIFICATE.md](docs/IOS-CERTIFICATE.md)).
 4. Open the **pairing link**, then Share → Add to Home Screen.
-5. Set the iPhone up as a display ([docs/IOS-DISPLAY-SETTINGS.md](docs/IOS-DISPLAY-SETTINGS.md)):
+5. Set the Phone up as a display ([docs/IOS-DISPLAY-SETTINGS.md](docs/IOS-DISPLAY-SETTINGS.md)):
    rotation unlocked, Auto-Lock *Never*, low brightness.
 
 The links are also in the **DexPanel** app on the PC (Start menu), on its Panel page.
@@ -106,7 +106,7 @@ Tap the status dot for connection details and **Settings**:
   Health, CPU, GPU, Cooling, Memory, Session peaks, Network & ping, Disks, Now playing, PC setup
   or Game test.
   The built-in pages stay as they are.
-- Fits any screen: designed on an iPhone 12, scaled up on bigger phones, tablets and monitors
+- Fits any screen: designed on an Phone 12, scaled up on bigger phones, tablets and monitors
   (tiles and graphs fill the extra height) and slightly down on small phones; Settings → Size nudges it.
 - Animated background: **Background 1** (flowing contour lines, the default) or **Background 2**
   (soft light in the accent colour from the screen edges), or off. It can follow the PC: livelier
