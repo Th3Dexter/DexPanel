@@ -14,6 +14,8 @@ A lightweight Windows service reads the sensors and streams them over your local
 dashboard that it serves itself, over HTTPS. No cloud, no accounts, no data leaves your network
 (the only outside traffic is a once-a-second ping for the latency reading, see `pingTarget`).
 
+<p align="center"><img src="Media/01-overview.png" alt="DexPanel Overview page on a phone" width="820"></p>
+
 ```
 agent/       Windows agent: C# / .NET 11 / ASP.NET Core / LibreHardwareMonitor
 dashboard/   Phone dashboard: React / TypeScript / Vite / Tailwind / Recharts (PWA)
@@ -63,34 +65,53 @@ Landscape, eight pages plus your own. Swipe either way, endlessly:
 2. **Performance**: per-core load bars; CPU average/peak clock, GPU core/memory clock, GPU hot
    spot; load history (CPU, GPU, RAM) and temperature history (CPU, GPU) — last 5 minutes by
    default, kept on the phone only. CPU is always white, GPU blue, RAM grey.
+
+   <img src="Media/02-performance.png" alt="Performance page" width="720">
+
 3. **Media**: now playing from the Windows media session (Spotify preferred; also browsers and
    players) with cover art, a draggable timeline, previous / play-pause / next, shuffle and repeat;
    on the right the output volume and every app with sound, each with a slider, tap-to-mute and a
    small 20 × 8 dot meter of how loud it plays right now. Needs **DexPanel Companion** (installed
    with the agent as the **DexPanel** app; starts at sign-in) because the service can't see your session's audio.
+
+   <img src="Media/03-media.png" alt="Media page" width="720">
+
 4. **Deck**: your own Stream Deck, up to 10 buttons (2 rows of 5) defined on the PC: open apps,
    links or folders, key combinations, media keys, screen switching and a microphone mute that
    shows its state. See [docs/DECK.md](docs/DECK.md).
+
+   <img src="Media/04-deck.png" alt="Deck page" width="720">
+
 5. **Calendar**: the month and the selected day's events (from Google Calendar, Outlook.com or
    iCloud: add the calendar's iCal link in the DexPanel app → Calendar), and the PC's Windows
    notifications (Discord, YouTube, Twitch, Kick and other sites in the browser, …), newest on top;
    ✕ dismisses one, **Clear all** all of them (Windows is asked to remove them too, which it may
    refuse for other apps; then they leave only the phone).
+
+   <img src="Media/05-calendar.png" alt="Calendar page" width="720">
+
 6. **Devices**: Bluetooth devices paired with the PC (headphones, mice, keyboards, controllers…),
    connected or not, with battery and signal where the device reports them (AirPods and Beats
    too: read from their Bluetooth broadcast, in 10 % steps). Devices on a USB
    receiver (2.4 GHz dongle) are not visible to Windows and don't appear.
+
+   <img src="Media/06-devices.png" alt="Devices page" width="720">
+
 7. **System**: the 15 busiest processes, sortable by CPU or memory (same-named processes
    combined); tap one to end it (your own apps only — never Windows or DexPanel; can be turned
    off in the DexPanel app). Download/upload with a 60-second graph and totals; **ping** to the
    internet (1.1.1.1 by default), **jitter**, **packet loss** and the router's ping, so you can tell
    a Wi-Fi problem from an internet one; every drive's free space, usage, read/write speed and active time.
 
+   <img src="Media/07-system.png" alt="System page" width="720">
+
 8. **PC**: the setup score and checks from the DexPanel app's Overview (memory channels and
    speed, drives, PCIe slot, drivers, power supply…), the parts in the PC, and **game tests**: start
    testing and the first 20 minutes of each game you play are measured (average and 1 % low FPS
    against your monitor, loads, temperatures, what limits it), then kept. Your own pages can show
    **PC setup** and **Game test** tiles.
+
+   <img src="Media/08-pc.png" alt="PC page" width="720">
 
 On every page, an app that stops responding on the PC pops up a red bar with **End** and
 dismiss; it is also pinned on top of the System list.
@@ -106,7 +127,13 @@ Tap the status dot for connection details and **Settings**:
   Health, CPU, GPU, Cooling, Memory, Session peaks, Network & ping, Disks, Now playing, PC setup
   or Game test.
   The built-in pages stay as they are.
-- Fits any screen: designed on an Phone 12, scaled up on bigger phones, tablets and monitors
+
+  <table><tr>
+  <td><img src="Media/09-custom-page.png" alt="Your own page" width="400"></td>
+  <td><img src="Media/10-custom-page-editing.png" alt="Editing your own page" width="400"></td>
+  </tr></table>
+
+- Fits any screen: designed on an iPhone 12, scaled up on bigger phones, tablets and monitors
   (tiles and graphs fill the extra height) and slightly down on small phones; Settings → Size nudges it.
 - Animated background: **Background 1** (flowing contour lines, the default) or **Background 2**
   (soft light in the accent colour from the screen edges), or off. It can follow the PC: livelier
@@ -144,6 +171,13 @@ to [CHANGELOG.md](CHANGELOG.md), then push a tag (`git tag v0.1.0 && git push --
 **Release** workflow builds the x64 and ARM64 installers and zips and publishes them with the changelog
 section as release notes. Locally, `.\scripts\package.ps1` builds the same into `dist\` (the
 installer needs Inno Setup 6: `winget install JRSoftware.InnoSetup`).
+
+## Video
+
+<p align="center">
+  <a href="Media/promo.mp4"><img src="Media/promo-poster.jpg" alt="DexPanel video (1:19)" width="720"></a>
+  <br><sub>DexPanel in 79 seconds: click to watch</sub>
+</p>
 
 ## License
 
